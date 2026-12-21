@@ -1,13 +1,14 @@
 import { test as base, expect } from '@playwright/test';
-import { HeaderComponent } from '../components/header.component';
 import { HomePage } from '../pages/home.page';
 import { LoginPage } from '../pages/login.page';
-import {RegisterPage} from '../pages/register.page';
+import { RegisterPage } from '../pages/register.page';
+import { AccountPage } from '../pages/account.page';
 
 type Fixtures = {
   homePage: HomePage;
   loginPage: LoginPage;
-  registerPage:RegisterPage;
+  registerPage: RegisterPage;
+  accountPage: AccountPage;
 };
 
 export const test = base.extend<Fixtures>({
@@ -19,9 +20,13 @@ export const test = base.extend<Fixtures>({
     await use(new LoginPage(page));
   },
 
-  registerPage:async({page},use)=>{
-    await use(new RegisterPage(page))
-  }
+  registerPage: async ({ page }, use) => {
+    await use(new RegisterPage(page));
+  },
+
+  accountPage: async ({ page }, use) => {
+    await use(new AccountPage(page));
+  },
 });
 
 export { expect } from '@playwright/test';

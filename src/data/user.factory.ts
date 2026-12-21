@@ -18,6 +18,7 @@ export function createUser(overrides: Partial<User> = {}): User {
     phone: faker.string.numeric(9),
     email: `qa.${crypto.randomUUID()}@example.net`,
     password: `${faker.internet.password({ length: 10 })}Aa1!`,
-    ...overrides
+    ...overrides,
   };
 }
+
