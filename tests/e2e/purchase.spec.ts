@@ -1,5 +1,7 @@
 import { test, expect } from '../../src/fixtures/index';
 import { env } from '../../src/config/env';
+import { createUser } from '../../src/data/user.factory';
+import { creditCardData } from '../../src/data/payment.factory';
 
 test.describe('purchase product', () => {
   test('logged-in customer buys a product', async ({
@@ -26,9 +28,10 @@ test.describe('purchase product', () => {
       await productPage.goToCart();
       await checkoutPage.proceedToCheckoutFirst();
       await checkoutPage.proceedToCheckoutSecond();
-      await checkoutPage.fillBillingAddress();
+      await checkoutPage.fillBillingAddress(createUser());
       await checkoutPage.choosePaymentMethod();
-      await checkoutPage.fillPaymentDetails();
+      await checkoutPage.fillPaymentDetails(creditCardData);
+      await expect(checkoutPage.orderConfirmationMsg).toContainText('Thanks for your order!');
     });
   });
 });
