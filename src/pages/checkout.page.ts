@@ -1,4 +1,6 @@
 import { Locator, Page } from '@playwright/test';
+import { User } from '../types/user';
+import { CreditCard } from '../types/creditCard';
 
 export class CheckoutPage {
   readonly proceedToCheckoutBtn: Locator;
@@ -16,7 +18,7 @@ export class CheckoutPage {
   readonly checkPaymentBtn: Locator;
   readonly paymentSuccessMsg: Locator;
   readonly confirmBtn: Locator;
-  readonly orderConfirmationMsg:Locator;
+  readonly orderConfirmationMsg: Locator;
 
   constructor(readonly page: Page) {
     this.proceedToCheckoutBtn = this.page.getByRole('button', {
@@ -50,8 +52,8 @@ export class CheckoutPage {
 
     this.checkPaymentBtn = this.page.getByText('Check payment');
     this.paymentSuccessMsg = this.page.getByText('Payment was successful');
-    this.confirmBtn =this.page.getByText('Confirm');
-    this.orderConfirmationMsg = this.page.getByTestId('order-confirmation');
+    this.confirmBtn = this.page.getByText('Confirm');
+    this.orderConfirmationMsg = this.page.getByText(/Thanks for your order/);
   }
 
   async proceedToCheckoutFirst() {
@@ -61,13 +63,13 @@ export class CheckoutPage {
     await this.proceedToCheckoutBtn.click();
   }
 
-  async fillBillingAddress() {
-    await this.countrySelect.selectOption('LT');
-    await this.postalCodeInput.fill('00110');
-    await this.houseNoInput.fill('12');
-    await this.streetInput.fill('Streeting');
-    await this.cityInput.fill('Citying');
-    await this.stateInput.fill('Stateing');
+  async fillBillingAddress(user: User) {
+    await this.countrySelect.selectOption(user.country);
+    await this.postalCodeInput.fill(user.postalCode);
+    await this.houseNoInput.fill(user.houseNumber);
+    await this.streetInput.fill(user.street);
+    await this.cityInput.fill(user.city);
+    await this.stateInput.fill(user.state);
     await this.proceedToCheckoutBtn.click();
   }
 
@@ -75,14 +77,13 @@ export class CheckoutPage {
     await this.paymentSelect.selectOption('credit-card');
   }
 
-  async fillPaymentDetails() {
-    await this.cCardNoInput.fill('0000-0000-0000-0000');
-    await this.cCardExpireDateInput.fill('12/2030');
-    await this.cCardCvvInput.fill('001');
-    await this.cCardHolderNameInput.fill('Rimas Grimas');
+  async fillPaymentDetails(card:CreditCard) {
+    await this.cCardNoInput.fill(card.number);
+    await this.cCardExpireDateInput.fill(card.expireDate);
+    await this.cCardCvvInput.fill(card.cvv);
+    await this.cCardHolderNameInput.fill(card.holderName);
     await this.checkPaymentBtn.click();
     await this.confirmBtn.click();
-    await this.page.waitForTimeout(8000);
 
     // Thanks for your order! Your invoice number is INV-2026000080.
   }
