@@ -50,16 +50,13 @@ export class CheckoutPage {
       name: 'Card Holder Name',
     });
 
-    this.checkPaymentBtn = this.page.getByText('Check payment');
+    this.checkPaymentBtn = this.page.locator('[data-test="finish"]');
     this.paymentSuccessMsg = this.page.getByText('Payment was successful');
-    this.confirmBtn = this.page.getByText('Confirm');
+    this.confirmBtn = this.page.getByRole('button',{name:'Confirm'});
     this.orderConfirmationMsg = this.page.getByText(/Thanks for your order/);
   }
 
-  async proceedToCheckoutFirst() {
-    await this.proceedToCheckoutBtn.click();
-  }
-  async proceedToCheckoutSecond() {
+  async proceedToCheckout() {
     await this.proceedToCheckoutBtn.click();
   }
 
@@ -77,7 +74,7 @@ export class CheckoutPage {
     await this.paymentSelect.selectOption('credit-card');
   }
 
-  async fillPaymentDetails(card:CreditCard) {
+  async fillPaymentDetails(card: CreditCard) {
     await this.cCardNoInput.fill(card.number);
     await this.cCardExpireDateInput.fill(card.expireDate);
     await this.cCardCvvInput.fill(card.cvv);
@@ -86,5 +83,6 @@ export class CheckoutPage {
     await this.confirmBtn.click();
 
     // Thanks for your order! Your invoice number is INV-2026000080.
+    //Payment was successful
   }
 }

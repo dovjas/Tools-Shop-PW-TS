@@ -3,6 +3,7 @@ import { env } from '../../src/config/env';
 import { createUser } from '../../src/data/user.factory';
 import { creditCardData } from '../../src/data/payment.factory';
 
+const PRODUCT = 'Combination Pliers';
 test.describe('purchase product', () => {
   test('logged-in customer buys a product', async ({
     homePage,
@@ -19,16 +20,16 @@ test.describe('purchase product', () => {
     });
 
     await test.step('add product to cart', async () => {
-      await homePage.searchProduct('Combination Pliers');
-      await homePage.openProduct('Combination Pliers');
+      await homePage.searchProduct(PRODUCT);
+      await homePage.openProduct(PRODUCT);
       await productPage.addToCart();
       await expect(productPage.productAddedToCartMsg).toBeVisible();
     });
 
     await test.step('checkout', async () => {
       await productPage.goToCart();
-      await checkoutPage.proceedToCheckoutFirst();
-      await checkoutPage.proceedToCheckoutSecond();
+      await checkoutPage.proceedToCheckout();
+      await checkoutPage.proceedToCheckout();
       await checkoutPage.fillBillingAddress(createUser());
       await checkoutPage.choosePaymentMethod();
       await checkoutPage.fillPaymentDetails(creditCardData);
