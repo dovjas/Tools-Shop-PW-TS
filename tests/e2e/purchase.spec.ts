@@ -3,7 +3,7 @@ import { env } from '../../src/config/env';
 import { createUser } from '../../src/data/user.factory';
 import { creditCardData } from '../../src/data/payment.factory';
 
-const PRODUCT = 'Combination Pliers';
+const PRODUCT = 'Bolt Cutters';
 test.describe('purchase product', () => {
   test('logged-in customer buys a product', async ({
     homePage,
@@ -28,12 +28,21 @@ test.describe('purchase product', () => {
 
     await test.step('checkout', async () => {
       await productPage.goToCart();
-      await checkoutPage.proceedToCheckout();
-      await checkoutPage.proceedToCheckout();
+      await checkoutPage.proceedFromCart();
+      await expect(checkoutPage.alreadyLoggedInMsg).toBeVisible();
+      await checkoutPage.proceedFromSignIn();
+      await expect(checkoutPage.billingHeading).toBeVisible();
       await checkoutPage.fillBillingAddress(createUser());
+      await checkoutPage.proceedFromAddress();
+      await expect(checkoutPage.paymentHeading).toBeVisible();
       await checkoutPage.choosePaymentMethod();
       await checkoutPage.fillPaymentDetails(creditCardData);
-      await expect(checkoutPage.orderConfirmationMsg).toContainText('Thanks for your order!');
+      await checkoutPage.checkPayment();
+      await expect(checkoutPage.paymentSuccessMsg).toBeVisible();
+      await checkoutPage.confirmOrder();
+      await expect(checkoutPage.orderConfirmationMsg).toContainText(
+        'Thanks for your order!',
+      );
     });
   });
 });
