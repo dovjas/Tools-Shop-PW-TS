@@ -22,6 +22,7 @@ test.describe('purchase product', () => {
       await homePage.searchProduct('Combination Pliers');
       await homePage.openProduct('Combination Pliers');
       await productPage.addToCart();
+      await expect(productPage.productAddedToCartMsg).toBeVisible();
     });
 
     await test.step('checkout', async () => {
