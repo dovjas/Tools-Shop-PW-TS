@@ -1,6 +1,6 @@
 import { Locator, Page } from '@playwright/test';
-import { User } from '../types/user';
-import { CreditCard } from '../types/creditCard';
+import type { User } from '../types/user';
+import type { CreditCard } from '../types/creditCard';
 
 export class CheckoutPage {
   readonly cartProceedBtn: Locator;
@@ -88,7 +88,6 @@ export class CheckoutPage {
     await this.streetInput.fill(user.street);
     await this.cityInput.fill(user.city);
     await this.stateInput.fill(user.state);
-    // await this.addressProceedBtn.click();
   }
 
   async choosePaymentMethod() {
@@ -100,8 +99,5 @@ export class CheckoutPage {
     await this.cCardExpireDateInput.fill(card.expireDate);
     await this.cCardCvvInput.fill(card.cvv);
     await this.cCardHolderNameInput.fill(card.holderName);
-
-    // Thanks for your order! Your invoice number is INV-2026000080.
-    //Payment was successful
   }
 }
