@@ -20,7 +20,7 @@ export class LoginPage {
     await this.registerYourAccBtn.click();
   }
 
-  async login(email:string, password:string){
+  async login(email: string, password: string) {
     await this.emailInput.fill(email);
     await this.passwordInput.fill(password);
     await this.loginBtn.click();

@@ -24,7 +24,8 @@ export class HomePage {
 
   async openProduct(productName: string) {
     const searchedProductCard = this.page.getByRole('heading', {
-      name: `${productName}`,exact:true,
+      name: `${productName}`,
+      exact: true,
     });
     await searchedProductCard.click();
   }

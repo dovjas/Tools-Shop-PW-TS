@@ -1,5 +1,5 @@
 import { Page, Locator } from '@playwright/test';
-import type {User} from '../types/user'
+import type { User } from '../types/user';
 
 export class RegisterPage {
   readonly firstNameInput: Locator;
@@ -59,7 +59,7 @@ export class RegisterPage {
   }
 
   //Actions
-  async register(user:User) {
+  async register(user: User) {
     await this.firstNameInput.fill(user.firstName);
     await this.lastNameInput.fill(user.lastName);
     await this.dobInput.fill(user.dateOfBirth);
