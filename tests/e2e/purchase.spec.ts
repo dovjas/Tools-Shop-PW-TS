@@ -4,6 +4,7 @@ import { createUser } from '../../src/data/user.factory';
 import { creditCardData } from '../../src/data/payment.factory';
 
 const PRODUCT = 'Bolt Cutters';
+
 test.describe('purchase product', () => {
   test('logged-in customer buys a product', async ({
     homePage,
