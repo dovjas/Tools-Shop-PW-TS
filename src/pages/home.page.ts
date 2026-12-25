@@ -17,7 +17,6 @@ export class HomePage {
   }
 
   async searchProduct(productName: string) {
-    await this.header.homeBtn.click();
     await this.searchInput.fill(productName);
     await this.searchBtn.click();
   }
