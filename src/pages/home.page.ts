@@ -1,15 +1,22 @@
 import { Page, Locator } from '@playwright/test';
 import { HeaderMenuComponent } from '../components/headerMenu.component';
+import { LeftProductFilterMenu } from '../components/leftProductFilterMenu.component';
 
 export class HomePage {
   readonly header: HeaderMenuComponent;
   readonly searchInput: Locator;
   readonly searchBtn: Locator;
+  readonly productCards: Locator;
+  readonly filters: LeftProductFilterMenu;
 
   constructor(readonly page: Page) {
     this.header = new HeaderMenuComponent(page);
     this.searchInput = this.page.getByRole('textbox', { name: 'Search' });
     this.searchBtn = this.page.getByRole('button', { name: 'Search' });
+    this.productCards = page
+      .getByRole('link')
+      .filter({ has: page.getByTestId('product-name') });
+    this.filters = new LeftProductFilterMenu(page);
   }
 
   async goTo() {
