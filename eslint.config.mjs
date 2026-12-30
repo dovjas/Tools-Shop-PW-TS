@@ -25,7 +25,7 @@ export default tseslint.config(
   },
   {
     ...playwright.configs['flat/recommended'],
-    files: ['tests/**','src/**'],
+    files: ['tests/**', 'src/**'],
   },
   prettierConfig,
 );
