@@ -35,4 +35,12 @@ export class HomePage {
     });
     await searchedProductCard.click();
   }
+
+  async getPrices(): Promise<number[]> {
+    const pricesRaw = await this.productCards
+      .getByTestId('product-price')
+      .allTextContents();
+    const prices = pricesRaw.map((price) => Number(price.replace('$', '')));
+    return prices;
+  }
 }

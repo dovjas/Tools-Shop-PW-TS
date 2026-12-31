@@ -4,6 +4,7 @@ export class LeftProductFilterMenu {
   // Price range slider
   readonly priceRangeSliderMin: Locator;
   readonly priceRangeSliderMax: Locator;
+  readonly sortSelect: Locator;
 
   constructor(readonly page: Page) {
     this.priceRangeSliderMin = this.page.getByRole('slider', {
@@ -12,6 +13,7 @@ export class LeftProductFilterMenu {
     this.priceRangeSliderMax = this.page.getByRole('slider', {
       name: 'ngx-slider-max',
     });
+    this.sortSelect = this.page.getByRole('combobox', { name: 'sort' });
   }
 
   async setMaxPrice(target: number) {
@@ -33,5 +35,9 @@ export class LeftProductFilterMenu {
       await handle.press(current < target ? 'ArrowRight' : 'ArrowLeft');
     }
     throw new Error(`Slider did not reach ${target} after 200 key presses`); // 7
+  }
+
+  async sortBy(option: string) {
+    await this.sortSelect.selectOption({ label: option });
   }
 }
