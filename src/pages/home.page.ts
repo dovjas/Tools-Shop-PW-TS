@@ -35,4 +35,21 @@ export class HomePage {
     });
     await searchedProductCard.click();
   }
+
+  async getPrices(): Promise<number[]> {
+    const pricesRaw = await this.productCards
+      .getByTestId('product-price')
+      .allTextContents();
+    const prices = pricesRaw.map((price) => Number(price.replace('$', '')));
+    return prices;
+  }
+
+  async getNames(): Promise<string[]> {
+    const namesRaw = await this.productCards
+      .getByTestId('product-name')
+      .allTextContents();
+    const names = namesRaw.map((name) => name.trim());
+    console.log('Names ', names);
+    return names;
+  }
 }
