@@ -1,6 +1,7 @@
 import { test, expect } from '../../src/fixtures/index';
 import { ProductCard } from '../../src/components/productCard.component';
 
+
 const MAX_PRICE = 19;
 
 test.describe('product list', () => {
@@ -38,12 +39,29 @@ test.describe('product list', () => {
     );
     await homePage.filters.sortBy('Price (Low - High)');
     await sorted;
-
     await expect(async () => {
       const prices = await homePage.getPrices();
       expect(prices.length).toBeGreaterThan(0);
       expect(prices).toEqual([...prices].sort((a, b) => a - b));
       console.log('Prices: ', prices);
+    }).toPass({ timeout: 5_000 });
+  });
+
+  test('sorting by name - (A - Z)', async ({ homePage, page }) => {
+    const sorted = page.waitForResponse(
+      (r) => r.url().includes('/products') && r.ok(),
+    );
+
+    await homePage.filters.sortBy('Name (A - Z)');
+    await sorted;
+    console.log('Sorted names ', sorted);
+
+    await expect(async () => {
+      const names = await homePage.getNames();
+      expect(names.length).toBeGreaterThan(0);
+      console.log('Names are: ', names);
+
+      expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
     }).toPass({ timeout: 5_000 });
   });
 });
